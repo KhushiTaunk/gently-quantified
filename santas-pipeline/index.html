@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santa's Pipeline</title>
+<meta name="description" content="A little Christmas game I made for my team at Prophecy. Santa's sleigh runs as a data pipeline and drops seven gifts, each a tiny toy with a coupon inside. By Khushi Taunk.">
+<meta name="theme-color" content="#0b0a2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Santa's Pipeline">
+<meta property="og:description" content="A little Christmas game I made for my team at Prophecy. Santa's sleigh runs as a data pipeline and drops seven gifts, each a tiny toy with a coupon inside. By Khushi Taunk.">
+<meta property="og:url" content="https://khushitaunk.github.io/gently-quantified/santas-pipeline/">
+<meta property="og:image" content="https://khushitaunk.github.io/gently-quantified/santas-pipeline/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;700&amp;family=Shantell+Sans:wght@400;600&amp;family=Sora:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gift.css">
+</head>
+<body class="inviting">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="boil" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence id="boilNoise" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </defs>
+</svg>
+
+<main id="scene">
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div id="moon" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <g class="boil">
+        <circle cx="60" cy="60" r="52" style="fill:#f5e6b8"></circle>
+        <ellipse cx="42" cy="44" rx="11" ry="8" style="fill:#e7d296"></ellipse>
+        <ellipse cx="77" cy="70" rx="15" ry="10" style="fill:#e7d296"></ellipse>
+        <ellipse cx="50" cy="86" rx="7" ry="5" style="fill:#e7d296"></ellipse>
+      </g>
+    </svg>
+  </div>
+
+  <svg id="ground" aria-hidden="true"></svg>
+
+  <header id="intro">
+    <p class="eyebrow" id="introEyebrow">Prophecy · Christmas 2026</p>
+    <h1 id="introTitle"><span>Gifts are falling.</span> <span>Catch one.</span></h1>
+    <p class="lead" id="introLead">Every gift hides a coupon. Screenshot it, then go and claim it.</p>
+  </header>
+
+  <div id="sleigh">
+    <svg viewBox="0 -30 560 240" role="img" aria-label="Santa's sleigh pulled by two reindeer, labelled like a data pipeline: source, filter, target">
+      <g class="boil">
+        <path class="rein" d="M166,135 C210,152 270,118 331,120"></path>
+        <path class="rein" d="M331,120 C380,140 430,118 481,112"></path>
+
+        <g transform="translate(14,98)">
+          <rect class="ln" x="34" y="-21" width="16" height="16" rx="2" transform="rotate(-14 42 -13)" style="fill:var(--teal)"></rect>
+          <rect class="ln" x="56" y="-25" width="15" height="15" rx="2" transform="rotate(12 63 -17)" style="fill:var(--pink)"></rect>
+          <path class="ln" d="M22,34 C6,12 26,-12 46,-4 C60,-18 86,-8 80,14 C90,24 84,40 72,40 L30,40 Z" style="fill:#c9a06c"></path>
+          <g class="hit" id="santa">
+            <path class="ln" d="M80,44 C72,16 92,4 110,8 C130,12 138,30 132,46 Z" style="fill:var(--red)"></path>
+            <path d="M112,24 C126,24 140,30 150,37" style="fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:round"></path>
+            <path d="M112,24 C126,24 140,30 150,37" style="fill:none;stroke:var(--red);stroke-width:8;stroke-linecap:round"></path>
+            <circle class="ln" cx="152" cy="37" r="5.5" style="fill:var(--ink)"></circle>
+            <circle class="ln" cx="112" cy="-6" r="13" style="fill:#f1c6a2"></circle>
+            <path class="ln" d="M100,-3 C97,14 107,24 116,24 C127,23 131,9 125,-1 C119,5 106,5 100,-3 Z" style="fill:var(--ink)"></path>
+            <path d="M105,-26 C92,-34 80,-28 77,-16" style="fill:none;stroke:var(--ink);stroke-width:12;stroke-linecap:round"></path>
+            <path class="ln" d="M99,-10 C100,-31 123,-33 126,-12 Z" style="fill:var(--red)"></path>
+            <path d="M105,-26 C92,-34 80,-28 77,-16" style="fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round"></path>
+            <circle class="ln" cx="76" cy="-13" r="5.5" style="fill:var(--ink)"></circle>
+            <path d="M98,-10 L127,-11" style="fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round"></path>
+            <circle cx="118" cy="-7" r="1.8" style="fill:var(--night-ink)"></circle>
+            <circle class="ln" cx="124" cy="-1" r="3" style="fill:#e9a58c;stroke-width:1.6"></circle>
+          </g>
+          <path class="ln" d="M4,40 C2,24 16,22 22,40 L150,40 C164,40 168,22 182,20 C196,18 198,34 186,38 C174,44 180,76 150,80 L34,80 C14,80 6,62 4,40 Z" style="fill:#c9412c"></path>
+          <path class="ln" d="M22,58 C62,66 120,66 166,56" style="stroke:var(--honey)"></path>
+          <path class="ln" d="M48,80 L48,100 M132,80 L132,100 M20,100 L160,100 C182,100 192,86 180,78" style="stroke:var(--honey);stroke-width:3.4"></path>
+        </g>
+
+        <g class="deer" transform="translate(298,128)">
+          <g class="bob">
+            <g class="leg lb"><path class="ln" d="M-22,10 L-30,44 M-14,12 L-12,46" style="stroke:#a8703f;stroke-width:4"></path></g>
+            <g class="leg lf"><path class="ln" d="M20,10 L30,44 M12,12 L10,46" style="stroke:#a8703f;stroke-width:4"></path></g>
+            <path class="ln" d="M-34,-4 C-43,-10 -45,-1 -38,3" style="fill:var(--ink)"></path>
+            <path class="ln" d="M-34,0 C-34,-16 -14,-18 6,-16 C24,-14 34,-8 34,4 C34,14 20,18 0,18 C-20,18 -34,14 -34,0 Z" style="fill:#c98b57"></path>
+            <path class="ln" d="M20,-12 C27,-26 31,-36 40,-41 C51,-47 63,-40 60,-31 C58,-25 48,-24 44,-21 C41,-11 37,-3 30,3 Z" style="fill:#c98b57"></path>
+            <path class="ln" d="M38,-41 C32,-50 27,-45 33,-38" style="fill:#c98b57"></path>
+            <path class="ln" d="M42,-45 C40,-58 46,-66 54,-70 M44,-56 C38,-60 34,-66 34,-72 M48,-63 C54,-63 58,-59 60,-54" style="stroke:#ecd3ab"></path>
+            <circle cx="49" cy="-36" r="1.8" style="fill:var(--night-ink)"></circle>
+            <path d="M24,-13 C30,-8 36,-6 41,-10" style="fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round"></path>
+            <circle class="ln" cx="33" cy="-4" r="4" style="fill:var(--honey);stroke-width:1.8"></circle>
+            <circle class="ln nose" cx="60" cy="-34" r="4.5"></circle>
+          </g>
+        </g>
+
+        <g class="deer rudolph" transform="translate(448,120)">
+          <g class="bob">
+            <g class="leg lb"><path class="ln" d="M-22,10 L-30,44 M-14,12 L-12,46" style="stroke:#a8703f;stroke-width:4"></path></g>
+            <g class="leg lf"><path class="ln" d="M20,10 L30,44 M12,12 L10,46" style="stroke:#a8703f;stroke-width:4"></path></g>
+            <path class="ln" d="M-34,-4 C-43,-10 -45,-1 -38,3" style="fill:var(--ink)"></path>
+            <path class="ln" d="M-34,0 C-34,-16 -14,-18 6,-16 C24,-14 34,-8 34,4 C34,14 20,18 0,18 C-20,18 -34,14 -34,0 Z" style="fill:#c98b57"></path>
+            <path class="ln" d="M20,-12 C27,-26 31,-36 40,-41 C51,-47 63,-40 60,-31 C58,-25 48,-24 44,-21 C41,-11 37,-3 30,3 Z" style="fill:#c98b57"></path>
+            <path class="ln" d="M38,-41 C32,-50 27,-45 33,-38" style="fill:#c98b57"></path>
+            <path class="ln" d="M42,-45 C40,-58 46,-66 54,-70 M44,-56 C38,-60 34,-66 34,-72 M48,-63 C54,-63 58,-59 60,-54" style="stroke:#ecd3ab"></path>
+            <circle cx="49" cy="-36" r="1.8" style="fill:var(--night-ink)"></circle>
+            <path d="M24,-13 C30,-8 36,-6 41,-10" style="fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round"></path>
+            <circle class="ln" cx="33" cy="-4" r="4" style="fill:var(--honey);stroke-width:1.8"></circle>
+            <circle class="ln nose" cx="60" cy="-34" r="5"></circle>
+            <circle class="hit" id="nose" cx="60" cy="-34" r="16" style="fill:transparent"></circle>
+          </g>
+        </g>
+
+        <circle class="port" cx="166" cy="135" r="3.4"></circle>
+        <circle class="port" cx="331" cy="120" r="3.4"></circle>
+        <circle class="port" cx="481" cy="112" r="3.4"></circle>
+      </g>
+
+      <g class="ptags">
+        <path class="string" d="M62,46 L62,84"></path>
+        <rect x="26" y="22" width="72" height="24" rx="12"></rect>
+        <text x="62" y="38.5">Source</text>
+        <text class="sub" x="62" y="14">letters to Santa</text>
+
+        <path class="string" d="M282,82 L282,110"></path>
+        <rect x="246" y="58" width="72" height="24" rx="12"></rect>
+        <text x="282" y="74.5">Filter</text>
+        <text class="sub" x="282" y="50">naughty or nice</text>
+
+        <path class="string" d="M432,74 L432,102"></path>
+        <rect x="396" y="50" width="72" height="24" rx="12"></rect>
+        <text x="432" y="66.5">Target</text>
+        <text class="sub" x="432" y="42">you</text>
+      </g>
+    </svg>
+    <div id="bubble" hidden></div>
+  </div>
+
+  <div id="gifts"></div>
+
+  <footer id="hud">
+    <div class="found">
+      <div class="slots" id="slots"></div>
+      <span id="foundText">0 of 7 gifts found</span>
+    </div>
+    <div class="sig"><span id="skyNo"></span><span>Made by Khushi</span></div>
+  </footer>
+
+  <button id="sound" class="chip" type="button" aria-pressed="true"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundText">Music on</span></button>
+</main>
+
+<!-- the way in: a frosted glass card with snow on it -->
+<div id="invite" role="dialog" aria-modal="true" aria-labelledby="invTitle">
+  <div class="inv-veil" aria-hidden="true"></div>
+  <svg class="frost rime r-tl" viewBox="0 0 320 320" aria-hidden="true"></svg>
+  <svg class="frost rime r-br" viewBox="0 0 320 320" aria-hidden="true"></svg>
+  <canvas id="invBack" aria-hidden="true"></canvas>
+  <div class="inv-card" id="invCard">
+    <div class="inv-glass">
+      <svg class="frost f-tr" viewBox="0 0 180 180" aria-hidden="true"></svg>
+      <svg class="frost f-bl" viewBox="0 0 180 180" aria-hidden="true"></svg>
+      <h2 id="invTitle"><span>Merry Christmas,</span> <em>folks!</em></h2>
+      <p class="inv-line">A little fun for you to play around with.</p>
+      <div class="inv-actions">
+        <button type="button" class="inv-no" id="invNo">Maybe later</button>
+        <button type="button" class="inv-yes" id="invYes">Let's play</button>
+      </div>
+    </div>
+    <svg class="inv-cap" viewBox="0 0 440 84" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="capFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#f4f7ff"></stop><stop offset="1" stop-color="#cfdcff"></stop></linearGradient></defs>
+      <g class="boil">
+        <path class="cap-body" d="M8,50 C4,38 14,30 30,30 C36,16 62,12 78,22 C92,8 128,6 142,18 C160,4 200,2 216,14 C236,4 272,6 284,18 C300,8 334,10 346,22 C362,14 392,18 402,30 C420,28 438,38 432,50 C434,60 424,64 416,58 C410,54 400,56 398,64 C396,76 380,78 378,66 C377,58 366,56 360,60 C340,66 320,54 300,60 C292,62 290,72 282,72 C274,72 274,62 266,60 C240,54 220,64 196,60 C186,58 186,70 178,74 C168,78 162,70 164,62 C164,56 150,56 140,60 C116,66 96,54 76,60 C68,62 68,70 60,70 C52,70 54,60 46,58 C34,56 20,62 8,50 Z"></path>
+        <path class="cap-line" d="M84,31 C96,25 110,25 120,31 M222,23 C236,17 250,18 262,25 M330,33 C342,27 354,28 364,34 M150,42 C160,38 170,39 178,44 M286,44 C294,40 304,41 310,46 M40,42 C46,39 52,39 58,42"></path>
+      </g>
+    </svg>
+  </div>
+  <canvas id="invFront" aria-hidden="true"></canvas>
+</div>
+
+<section id="portal" hidden></section>
+<canvas id="top" aria-hidden="true"></canvas>
+
+<script src="core.js"></script>
+<script src="music.js"></script>
+<script src="portals-a.js"></script>
+<script src="portals-b.js"></script>
+<script src="sky.js"></script>
+<script src="invite.js"></script>
+</body>
+</html>

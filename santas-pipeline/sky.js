@@ -245,16 +245,50 @@
     })(n);
   }
 
-  /* ---------- sound switch ---------- */
-  var soundBtn = $('sound');
-  soundBtn.addEventListener('click', function () {
-    G.muted = !G.muted;
-    $('soundText').textContent = G.muted ? 'Music off' : 'Music on';
+  /* ---------- music: the button opens a short list of songs, and Sound off ---------- */
+  var soundBtn = $('sound'), songList = $('songs');
+  function songItem(id, name, note) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'song' + (id === 'off' ? ' off' : ''); b.setAttribute('role', 'menuitemradio'); b.dataset.song = id;
+    b.innerHTML = '<span></span>' + (note ? '<small></small>' : '');
+    b.firstChild.textContent = name;
+    if (note) b.lastChild.textContent = note;
+    songList.appendChild(b);
+  }
+  if (G.music) G.music.songs.forEach(function (s) { songItem(s.id, s.name, s.note); });
+  songItem('off', 'Sound off');
+  function paintSound() {
+    var on = G.music ? G.music.current() : '';
+    $('soundText').textContent = G.muted ? 'Sound off' : 'Music on';
     soundBtn.classList.toggle('off', G.muted);
-    soundBtn.setAttribute('aria-pressed', G.muted ? 'false' : 'true');
-    if (G.music) { if (G.muted) G.music.stop(); else G.music.start(); }
-    if (!G.muted) G.bell(880);
+    Array.prototype.forEach.call(songList.querySelectorAll('.song'), function (b) {
+      b.setAttribute('aria-checked', (G.muted ? b.dataset.song === 'off' : b.dataset.song === on) ? 'true' : 'false');
+    });
+  }
+  function showSongs(on) {
+    songList.hidden = !on;
+    soundBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) paintSound();
+  }
+  soundBtn.addEventListener('click', function () { showSongs(songList.hidden); });
+  songList.addEventListener('click', function (e) {
+    var b = e.target.closest('.song');
+    if (!b) return;
+    var id = b.dataset.song, wasMuted = G.muted;
+    if (id === 'off') { G.muted = true; if (G.music) G.music.stop(); }
+    else {
+      G.muted = false;
+      if (G.music) { G.music.use(id); G.music.start(); }
+      if (wasMuted) G.bell(880);
+    }
+    paintSound();
+    showSongs(false);
   });
+  document.addEventListener('pointerdown', function (e) {
+    if (!songList.hidden && !songList.contains(e.target) && !soundBtn.contains(e.target)) showSongs(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !songList.hidden) { showSongs(false); soundBtn.focus(); } });
+  paintSound();
 
   /* ---------- frame ---------- */
   G.onFrame(function (dt, t) {

@@ -116,6 +116,21 @@ h1 span{display:inline}
 .chip.off .eq i{animation:none;height:22%;background:rgba(246,239,226,.5)}
 @keyframes eq{from{height:22%}to{height:100%}}
 .chip:hover{border-color:var(--honey);color:var(--honey)}
+.caret{width:9px;height:6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-left:-2px;transition:transform .25s}
+.chip[aria-expanded=true]{border-color:var(--honey);color:var(--honey)}
+.chip[aria-expanded=true] .caret{transform:rotate(180deg)}
+/* the song list under the music button */
+.songs{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(max(14px,env(safe-area-inset-top)) + 46px);z-index:8;width:236px;max-width:calc(100vw - 28px);padding:6px;display:flex;flex-direction:column;gap:2px;background:rgba(11,10,42,.88);border:1.4px solid rgba(246,239,226,.32);border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:songsIn .22s ease-out}
+.songs[hidden]{display:none}
+@keyframes songsIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.songs-head{margin:6px 10px 4px;font:400 13px var(--font-hand);color:rgba(246,239,226,.66)}
+.song{display:grid;grid-template-columns:12px 1fr;column-gap:10px;align-items:center;text-align:left;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 13px var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.song::before{content:"";grid-row:span 2;width:10px;height:10px;border-radius:50%;border:1.4px solid rgba(246,239,226,.5);box-sizing:border-box}
+.song small{grid-column:2;font:400 12px var(--font-hand);color:rgba(246,239,226,.6)}
+.song:hover,.song:focus-visible{background:rgba(246,239,226,.08);outline:none}
+.song[aria-checked=true]{color:var(--honey)}
+.song[aria-checked=true]::before{background:var(--honey);border-color:var(--honey)}
+.song.off{margin-top:4px;border-top:1px solid rgba(246,239,226,.14);border-radius:0 0 10px 10px}
 
 /* ---------- the way in: a frosted glass card with snow on it ---------- */
 #invite{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:64px 26px 28px;overflow:hidden}
@@ -286,6 +301,6 @@ body.inviting #intro,body.inviting #hud,body.inviting .chip{opacity:0}
 
 @media (prefers-reduced-motion:reduce){
   .boil{filter:none}
-  .deer .leg,.deer .bob,.gift .box,.bow,.smoke,.gift.nudge::after,.eq i,.inv-yes,.inv-card,.inv-glass,.inv-glass::after,.inv-cap,.frost{animation:none!important}
+  .deer .leg,.deer .bob,.gift .box,.bow,.smoke,.gift.nudge::after,.eq i,.inv-yes,.inv-card,.inv-glass,.inv-glass::after,.inv-cap,.frost,.songs{animation:none!important}
   .frost{clip-path:none!important}
 }

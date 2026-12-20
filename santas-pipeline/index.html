@@ -151,7 +151,10 @@
     <div class="sig"><span id="skyNo"></span><span>Made by Khushi</span></div>
   </footer>
 
-  <button id="sound" class="chip" type="button" aria-pressed="true"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundText">Music on</span></button>
+  <button id="sound" class="chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="songs"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundText">Music on</span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg></button>
+  <div id="songs" class="songs" role="menu" aria-label="Pick the music" hidden>
+    <p class="songs-head">Pick the music</p>
+  </div>
 </main>
 
 <!-- the way in: a frosted glass card with snow on it -->

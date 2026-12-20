@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{font-variant-numeric:lining-nums;--fd:'Cormorant Garamond',serif;--fl:'Jost',sans-serif;--fi:italic;--fk:1;--fw:500;--fb:600;--rw:700;--rk:1.1}
+:root{font-variant-numeric:lining-nums;--fd:'Cormorant Garamond',serif;--fr:'Cormorant Garamond',serif;--fl:'Jost',sans-serif;--fi:italic;--fk:1;--fw:500;--fb:600;--rw:700;--rk:1.1}
 html,body{margin:0;background:#010210;overflow:hidden}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
   background:radial-gradient(1000px 1320px at 50% 44%,#0c1542 0%,#091033 26%,#050a22 52%,#020513 76%,#010108 100%)}
@@ -56,7 +56,7 @@ canvas{left:0;top:0}
 .nt{position:absolute;display:flex;align-items:center;justify-content:center;z-index:3;background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(255,255,255,.64));
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
 .nt .in{flex:none;width:94px;height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.nt .rk{font:var(--rw) calc(52px*var(--rk))/.9 var(--fd);letter-spacing:-1px}
+.nt .rk{font:var(--rw) calc(52px*var(--rk))/.9 var(--fr);letter-spacing:-1px}
 .nt .rk.ten{font-size:calc(47px*var(--rk));letter-spacing:-4px;margin-left:-4px}
 .nt svg{display:block;flex:none}
 .card .nt{width:94px;height:136px}
@@ -84,11 +84,27 @@ canvas{left:0;top:0}
 #endA b{font-weight:var(--fw);color:#f2c46d}
 #endB{top:1524px;font:500 26px/1 var(--fl);letter-spacing:.36em;text-transform:uppercase;text-indent:.36em}
 #endB b{font-weight:500;color:#f2c46d}
-.nt .rk,#tally .it b,#endA,#scene text{font-variant-numeric:lining-nums}
+.nt .rk,#tally .it b,#title,#endA,#scene text{font-variant-numeric:lining-nums}
 #vig{background:radial-gradient(900px 1300px at 50% 48%,rgba(0,0,0,0) 50%,rgba(1,2,12,.8) 100%)}
+/* ---------- the blue-green night is the default since v8 (20 Dec, darkened once); ?sky=blue brings back the blue night ---------- */
+.sky-teal,.sky-teal body{background:#000507}
+.sky-teal #stage{background:radial-gradient(1000px 1320px at 50% 44%,#072936 0%,#06212c 26%,#04151d 52%,#010a0f 76%,#000507 100%)}
+.sky-teal #neb i:nth-child(1){background:rgba(70,150,220,.09)!important}
+.sky-teal #neb i:nth-child(2){background:rgba(42,196,176,.08)!important}
+.sky-teal #neb i:nth-child(3){background:rgba(238,150,196,.04)!important}
+.sky-teal #neb i:nth-child(4){background:rgba(40,160,200,.08)!important}
+.sky-teal #glow{background:radial-gradient(closest-side,rgba(176,236,232,.1),rgba(242,196,109,.035) 46%,rgba(0,0,0,0) 72%)}
+.sky-teal #vig{background:radial-gradient(900px 1300px at 50% 48%,rgba(0,0,0,0) 50%,rgba(0,4,6,.82) 100%)}
+.sky-teal #scene{filter:drop-shadow(0 0 6px rgba(190,240,236,.36))}
+.sky-teal #endart{filter:drop-shadow(0 0 7px rgba(190,240,236,.45))}
+.sky-teal .txt{text-shadow:0 0 28px rgba(168,230,226,.45)}
+.sky-teal .fr{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.66),inset 0 0 26px rgba(255,255,255,.16),0 24px 56px rgba(1,10,14,.6),0 3px 10px rgba(1,10,14,.42),0 0 96px rgba(150,226,226,.16)}
+.sky-teal .back{box-shadow:0 22px 46px rgba(1,10,14,.6),0 3px 8px rgba(1,10,14,.4),0 0 70px rgba(150,226,226,.14)}
+.sky-teal .bk{background:#0d3646;box-shadow:0 24px 56px rgba(1,10,14,.6)}
+.sky-teal .ph{background:#0a2a36}
 
 /* the web page: the 1080 x 1920 stage scaled to fit the screen, a quiet bar underneath */
-html,body{height:100%;background:#010108 radial-gradient(100vh 90vh at 50% 46%,#070d2c 0%,#040820 40%,#010108 85%) fixed}
+html,body{height:100%;background:#000507 radial-gradient(100vh 90vh at 50% 46%,#052029 0%,#03131a 40%,#000507 85%) fixed}
 #stage{position:fixed;left:0;top:0;transform-origin:0 0}
 #neb i{will-change:transform}
 #bar{position:fixed;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:center;gap:28px;
@@ -136,7 +152,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p;
 const eOut=p=>1-Math.pow(1-p,3),eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
-const CREAM='#f4f0e8',HONEY='#f2c46d',CORAL='#f0876a',TEAL='#86d4dc',RED='#d2443c',INK='#151d4d',BACK='#16236a',NIGHT='#0b1440',SW=.88;
+const SKY=new URLSearchParams(location.search).get('sky')||window.SKY||'teal',GREENSKY=SKY==='teal';if(GREENSKY)document.documentElement.classList.add('sky-teal');
+const CREAM='#f4f0e8',HONEY='#f2c46d',CORAL='#f0876a',TEAL='#86d4dc',RED='#d2443c',INK='#151d4d',BACK=GREENSKY?'#0d3646':'#16236a',NIGHT=GREENSKY?'#05202a':'#0b1440',PALE=GREENSKY?'#cdf2ee':'#cfe0ff',RAYC=GREENSKY?'190,238,232':'196,210,255',SW=.88;
 /* ---------- type: one elegant serif for words and numbers, one quiet sans for the small labels ---------- */
 const FONTSETS={
   cormorant:{d:'Cormorant Garamond',l:'Jost',k:1,fw:500,fb:600,rw:700,rk:1.1},
@@ -146,6 +163,14 @@ const FONTSETS={
   newsreader:{d:'Newsreader',l:'Jost',k:.86,fw:400,fb:500,rw:600,rk:1}};
 const FS=FONTSETS[new URLSearchParams(location.search).get('font')]||FONTSETS[window.FONT]||FONTSETS.cormorant;
 {const st=document.documentElement.style;st.setProperty('--fd',"'"+FS.d+"',serif");st.setProperty('--fl',"'"+FS.l+"',sans-serif");st.setProperty('--fk',FS.k);st.setProperty('--fw',FS.fw);st.setProperty('--fb',FS.fb);st.setProperty('--rw',FS.rw);st.setProperty('--rk',FS.rk)}
+/* the words (title, chapter names, ending) can take their own serif; card ranks stay in the deck's serif. v7: upright Cormorant, no slant */
+const WORDS={
+  italic:{d:FS.d,i:'italic',k:FS.k,w:FS.fw,b:FS.fb},
+  cormorant:{d:'Cormorant Garamond',i:'normal',k:.95,w:500,b:600},
+  instrument:{d:'Instrument Serif',i:'normal',k:1.02,w:400,b:400}
+};
+const WD=WORDS[new URLSearchParams(location.search).get('words')]||WORDS[window.WORDSET]||WORDS.cormorant;
+{const st=document.documentElement.style;st.setProperty('--fr',"'"+FS.d+"',serif");st.setProperty('--fd',"'"+WD.d+"',serif");st.setProperty('--fi',WD.i);st.setProperty('--fk',WD.k);st.setProperty('--fw',WD.w);st.setProperty('--fb',WD.b)}
 
 /* ---------- every card gets a rank: its order within its suit ---------- */
 const cnt={H:0,S:0,D:0,C:0},num={H:0,S:0,D:0,C:0},over=[],dup=[],seenF={};
@@ -328,7 +353,7 @@ const SC={bells:buildBells('wedding bells'),bells2:buildBells('more wedding bell
 
 /* ---------- light from above ---------- */
 {const s=$('rays');const r=rng(5);for(let i=0;i<7;i++){const a=-34+i*11+r()*5,w=5+r()*5;
-  el('path',{d:'M540 -260 L'+(540+Math.tan((a-w/2)*Math.PI/180)*2300)+' 2040 L'+(540+Math.tan((a+w/2)*Math.PI/180)*2300)+' 2040Z',fill:'rgba(196,210,255,'+(0.007+r()*0.009).toFixed(3)+')'},s)}}
+  el('path',{d:'M540 -260 L'+(540+Math.tan((a-w/2)*Math.PI/180)*2300)+' 2040 L'+(540+Math.tan((a+w/2)*Math.PI/180)*2300)+' 2040Z',fill:'rgba('+RAYC+','+(0.007+r()*0.009).toFixed(3)+')'},s)}}
 
 /* ---------- cards ---------- */
 const pile=$('pile'),rows=$('rows');const rr=rng(2026);
@@ -350,14 +375,14 @@ const cards=D.map((d,i)=>{
   return{d,e,m,sh:e.querySelector('.sh'),cw,ch,ls,slow,jack,rot:slow?0:(rr()*5-2.5)*(jack?.35:1),dx:slow?0:(rr()*14-7),dy:slow?0:(rr()*10-5),r0:rr()*20-10,x0:rr()*50-25,sp:Math.floor(rr()*1e9),mr:rr()*3.2-1.6,
     star:{x:zone[0]-(zone[0]>790&&zone[1]<300?250:0),y:zone[1]+(zone[1]>1540?26:0),r:4.5+rr()*4,w:1+rr()*2,ph:rr()*6.28,c:rr()<.6?'#fbf6ea':HONEY}}});
 /* the sky: fine star dust and a few slow fireflies, the same in every run */
-const DUST=[],MOTES=[];{const r=rng(11);for(let i=0;i<110;i++){const top=r()<.25;DUST.push({x:r()*W,y:top?r()*520:r()*H,r:.6+r()*r()*1.7,a:.16+r()*.42,w:.6+r()*2.4,ph:r()*6.28,c:['#ffffff','#cfe0ff','#ffe9bd'][(r()*3)|0]})}
+const DUST=[],MOTES=[];{const r=rng(11);for(let i=0;i<110;i++){const top=r()<.25;DUST.push({x:r()*W,y:top?r()*520:r()*H,r:.6+r()*r()*1.7,a:.16+r()*.42,w:.6+r()*2.4,ph:r()*6.28,c:['#ffffff',PALE,'#ffe9bd'][(r()*3)|0]})}
   for(let i=0;i<4;i++){const side=r()<.5;MOTES.push({x:side?30+r()*130:920+r()*130,y0:520+r()*1100,rise:150+r()*190,v:.045+r()*.05,ph:r(),w:.5+r()*.9,amp:10+r()*16,r:2.2+r()*2.2,a:.5+r()*.4})}}
 const NB=[...document.querySelectorAll('#neb i')],MR=42,mlit=$('mlit'),mhalo=$('mhalo');
 function moonPath(f){const k=1-2*f,rx=(MR*Math.abs(k)).toFixed(2);return 'M0 '+(-MR)+' A'+MR+' '+MR+' 0 0 1 0 '+MR+' A'+rx+' '+MR+' 0 0 '+(k>=0?0:1)+' 0 '+(-MR)+' Z'}
 
 /* ---------- photos are shown exactly as taken: no brightness, contrast or colour changes ---------- */
 await Promise.all([...document.images].map(im=>(im.complete?Promise.resolve():new Promise(r=>{im.addEventListener('load',r);im.addEventListener('error',r)})).then(()=>Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,1200))]))));
-await Promise.all([].concat(...[FS.d,FS.l].map(f=>['italic 400','italic 500','italic 600','400','500','600','700','800'].map(w=>document.fonts.load(w+' 40px "'+f+'"'))))).catch(()=>{});
+await Promise.all([].concat(...[FS.d,WD.d,FS.l].map(f=>['italic 400','italic 500','italic 600','400','500','600','700','800'].map(w=>document.fonts.load(w+' 40px "'+f+'"'))))).catch(()=>{});
 await document.fonts.ready;
 
 /* ---------- timeline ---------- */
@@ -490,7 +515,7 @@ function render(t){
   for(const c of cards){const q=t-(c.s+c.f);if(!c.slow||q<0||q>.7)continue;const r=rng(c.sp),n=9;
     for(let k=0;k<n;k++){const a=r()*6.283,sp=(c.slow?260:170)*(.5+r()),ex=c.cw*.44*Math.cos(a),ey=c.ch*.44*Math.sin(a),life=.35+r()*.35,u=q/life;if(u>1){r();r();continue}
       const px=CX+c.dx+ex+Math.cos(a)*sp*eOut(u)*.5,py=PY+c.dy+ey+Math.sin(a)*sp*eOut(u)*.5+u*u*40;
-      pc.globalAlpha=(1-u)*.9;pc.fillStyle=[HONEY,'#fbf6ea','#cfe0ff',CORAL][(r()*4)|0];star4(pc,px,py,(4+r()*6)*(1-u*.5))}}
+      pc.globalAlpha=(1-u)*.9;pc.fillStyle=[HONEY,'#fbf6ea',PALE,CORAL][(r()*4)|0];star4(pc,px,py,(4+r()*6)*(1-u*.5))}}
   pc.globalAlpha=1;
   /* the running count by suit */
   const ta=seg(t,.95,1.35)*(1-seg(t,TS-.1,TS+.2));tally.style.opacity=ta.toFixed(3);
@@ -528,7 +553,7 @@ window.READY=true;
 /* plays the reel in real time once, holds on the full house, and deals again on request */
 (function(){
   const st=document.getElementById('stage'),bar=document.getElementById('bar'),again=document.getElementById('again'),wait=document.getElementById('wait'),BAR=64;
-  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content','#010108');
+  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content','#000507');
   function fit(){const de=document.documentElement,w=de.clientWidth,h=Math.max(200,de.clientHeight-BAR),s=Math.min(w/1080,h/1920),top=Math.max(0,(h-1920*s)/2);
     st.style.transform='translate('+((w-1080*s)/2).toFixed(1)+'px,'+top.toFixed(1)+'px) scale('+s.toFixed(5)+')';bar.style.top=(top+1920*s).toFixed(1)+'px'}
   addEventListener('resize',fit);fit();

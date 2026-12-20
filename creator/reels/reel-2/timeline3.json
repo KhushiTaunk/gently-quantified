@@ -1,0 +1,231 @@
+{
+ "t0": 4.3,
+ "dur": 68.8,
+ "panel": 920,
+ "low": 1590,
+ "herCX": 930,
+ "seamKeys": [
+  [
+   0,
+   920
+  ],
+  [
+   68.8,
+   920
+  ]
+ ],
+ "voice": "src/voice.mp4",
+ "layers": [
+  {
+   "type": "seq",
+   "t0": 0,
+   "t1": 65.57,
+   "dir": "frames/lapP3",
+   "start": 0,
+   "last": 1989
+  },
+  {
+   "type": "seq",
+   "t0": 65.57,
+   "t1": 68.8,
+   "dir": "frames/weave3",
+   "start": 0,
+   "last": 96
+  }
+ ],
+ "overlays": [],
+ "captions": [
+  {
+   "t0": 0.26,
+   "t1": 3.17,
+   "text": "This is part 2 of my data story, vibe coded,",
+   "png": "captions/c000.png"
+  },
+  {
+   "t0": 3.17,
+   "t1": 6.17,
+   "text": "where I show you how I weigh my days through tasks",
+   "png": "captions/c001.png"
+  },
+  {
+   "t0": 6.17,
+   "t1": 8.25,
+   "text": "and weave stories out of this data.",
+   "png": "captions/c002.png"
+  },
+  {
+   "t0": 8.66,
+   "t1": 10.85,
+   "text": "Part 1 talked about how it all started",
+   "png": "captions/c003.png"
+  },
+  {
+   "t0": 10.85,
+   "t1": 13.19,
+   "text": "with Atomic Habits and a simple checklist,",
+   "png": "captions/c004.png"
+  },
+  {
+   "t0": 13.19,
+   "t1": 14.39,
+   "text": "converting that checklist",
+   "png": "captions/c005.png"
+  },
+  {
+   "t0": 14.39,
+   "t1": 16.1,
+   "text": "into creative visualisation,",
+   "png": "captions/c006.png"
+  },
+  {
+   "t0": 16.1,
+   "t1": 17.96,
+   "text": "and all those stories that I showed",
+   "png": "captions/c007.png"
+  },
+  {
+   "t0": 17.96,
+   "t1": 19.05,
+   "text": "lived in my notebook.",
+   "png": "captions/c008.png"
+  },
+  {
+   "t0": 19.34,
+   "t1": 22.28,
+   "text": "I vibe coded an entire digital home for them,",
+   "png": "captions/c009.png"
+  },
+  {
+   "t0": 22.28,
+   "t1": 23.8,
+   "text": "which you can click and explore.",
+   "png": "captions/c010.png"
+  },
+  {
+   "t0": 24.26,
+   "t1": 26.46,
+   "text": "Then one morning I noticed",
+   "png": "captions/c011.png"
+  },
+  {
+   "t0": 26.46,
+   "t1": 28.4,
+   "text": "that the boxes were ticking themselves.",
+   "png": "captions/c012.png"
+  },
+  {
+   "t0": 28.4,
+   "t1": 30.3,
+   "text": "The routine moved off into me,",
+   "png": "captions/c013.png"
+  },
+  {
+   "t0": 30.3,
+   "t1": 32.85,
+   "text": "and I actually did not need counting anymore.",
+   "png": "captions/c014.png"
+  },
+  {
+   "t0": 33.17,
+   "t1": 34.88,
+   "text": "The habits went quiet",
+   "png": "captions/c015.png"
+  },
+  {
+   "t0": 34.88,
+   "t1": 36.47,
+   "text": "and the work got loud,",
+   "png": "captions/c016.png"
+  },
+  {
+   "t0": 36.47,
+   "t1": 39.27,
+   "text": "and productivity needed a much bigger meaning,",
+   "png": "captions/c017.png"
+  },
+  {
+   "t0": 39.27,
+   "t1": 41.4,
+   "text": "and I started measuring how I worked,",
+   "png": "captions/c018.png"
+  },
+  {
+   "t0": 41.4,
+   "t1": 43.82,
+   "text": "and my visuals also transitioned,",
+   "png": "captions/c019.png"
+  },
+  {
+   "t0": 43.82,
+   "t1": 45.4,
+   "text": "where I went deeper,",
+   "png": "captions/c020.png"
+  },
+  {
+   "t0": 45.4,
+   "t1": 47.95,
+   "text": "trying to understand what shaped my week.",
+   "png": "captions/c021.png"
+  },
+  {
+   "t0": 48.38,
+   "t1": 51.57,
+   "text": "Eventually, I wanted to capture more than a month.",
+   "png": "captions/c022.png"
+  },
+  {
+   "t0": 51.57,
+   "t1": 53.56,
+   "text": "October was a whole ride:",
+   "png": "captions/c023.png"
+  },
+  {
+   "t0": 53.56,
+   "t1": 55.24,
+   "text": "ups, downs, loops,",
+   "png": "captions/c024.png"
+  },
+  {
+   "t0": 55.24,
+   "t1": 57.94,
+   "text": "unexpected turns, a few tunnels,",
+   "png": "captions/c025.png"
+  },
+  {
+   "t0": 57.94,
+   "t1": 60.14,
+   "text": "nights of Navratri, my birthday month",
+   "png": "captions/c026.png"
+  },
+  {
+   "t0": 60.14,
+   "t1": 62.15,
+   "text": "and a very heavy work month.",
+   "png": "captions/c027.png"
+  },
+  {
+   "t0": 62.6,
+   "t1": 64.22,
+   "text": "November is still in progress",
+   "png": "captions/c028.png"
+  },
+  {
+   "t0": 64.22,
+   "t1": 65.57,
+   "text": "and even more fun,",
+   "png": "captions/c029.png"
+  },
+  {
+   "t0": 65.57,
+   "t1": 66.95,
+   "text": "so comment “weave”",
+   "png": "captions/c030.png"
+  },
+  {
+   "t0": 66.95,
+   "t1": 68.45,
+   "text": "and I'll send you the link.",
+   "png": "captions/c031.png"
+  }
+ ]
+}

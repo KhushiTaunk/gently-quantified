@@ -1,0 +1,141 @@
+<title>Hello Again Carousel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&family=Shantell+Sans:wght@400;500&family=Sora:wght@400;500;600&display=swap">
+<style>
+/* layout: a notebook page. One phone-sized carousel beside a reading note, then the three drawn slides laid edge to edge. */
+:root{
+  --bg:#FFFFFF; --surface:#F6F3EC; --ink:#2A2622; --muted:#6B655C; --line:rgba(42,38,34,.16); --honey:#C98512; --thread:#D9503F; --mark:rgba(244,213,72,.55);
+  --f-title:'DynaPuff','Trebuchet MS',sans-serif; --f-body:'Sora',system-ui,sans-serif; --f-hand:'Shantell Sans','Bradley Hand',cursive;
+  --gap-section:72px; --gap-head:24px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#1D1A17; --surface:#2A2622; --ink:#F4EFE6; --muted:#B5AB9D; --line:rgba(244,239,230,.2); --honey:#F3B146; --thread:#EE7C6C; --mark:rgba(244,213,72,.28); color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#1D1A17; --surface:#2A2622; --ink:#F4EFE6; --muted:#B5AB9D; --line:rgba(244,239,230,.2); --honey:#F3B146; --thread:#EE7C6C; --mark:rgba(244,213,72,.28); color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding-block:48px 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:var(--gap-section)}
+section,header{display:flex;flex-direction:column;gap:var(--gap-head);min-width:0}
+.head{display:flex;flex-direction:column;gap:8px;max-width:640px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--honey);font-weight:600;margin:0}
+h1{font-family:var(--f-title);font-weight:600;font-size:clamp(28px,4.4vw,38px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--f-body);font-weight:600;font-size:22px;line-height:1.3;margin:0;text-wrap:balance}
+h3{font-family:var(--f-body);font-weight:600;font-size:16px;line-height:1.4;margin:0}
+p{margin:0}
+.lead{color:var(--muted);max-width:60ch}
+.small{font-size:14px;color:var(--muted)}
+mark{background:linear-gradient(transparent 50%,var(--mark) 50%,var(--mark) 92%,transparent 92%);color:inherit;padding:0 2px}
+
+/* the carousel */
+.stage{display:grid;grid-template-columns:minmax(0,432px) minmax(0,1fr);gap:48px;align-items:center}
+.phone{display:flex;flex-direction:column;gap:12px;min-width:0}
+.view{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;border:1px solid var(--line);aspect-ratio:4/5}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.nav{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.nav:focus-visible,.dot:focus-visible{outline:2px solid var(--honey);outline-offset:2px}
+.nav[disabled]{opacity:.3;cursor:default}
+.nav.prev{left:8px}.nav.next{right:8px}
+.nav svg{width:16px;height:16px}
+.meta{display:flex;align-items:center;justify-content:center;gap:16px}
+.dots{display:flex;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dot[aria-current="true"]{background:var(--thread)}
+.count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.note{display:flex;flex-direction:column;gap:20px;min-width:0}
+.note .who{font-family:var(--f-hand);font-size:15px;color:var(--muted)}
+.note h2{font-family:var(--f-title);font-size:26px}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk .lab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+/* the strip */
+.strip{display:flex;overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+.strip img{flex:0 0 auto;width:min(360px,72vw);aspect-ratio:4/5;display:block;max-width:none}
+.asks{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;max-width:66ch}
+.asks span{display:block;color:var(--muted);font-size:14px}
+@media (max-width:820px){ :root{--gap-section:56px} .stage{grid-template-columns:minmax(0,1fr);gap:28px} .phone{max-width:432px;width:100%;margin:0 auto} }
+@media (prefers-reduced-motion: reduce){ .track{scroll-behavior:auto} }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="head">
+    <p class="eyebrow">Instagram · post 1 · version 2</p>
+    <h1>Hello again, drawn as data</h1>
+    <p class="lead">Slides 1 and 2 are your Figma edits. Slides 3 to 5 are new: each one says its line with a drawing, and <mark>one line runs through all three</mark>.</p>
+  </div>
+</header>
+
+<section>
+  <div class="stage">
+    <div class="phone">
+      <div class="view">
+        <div class="track" id="track" tabindex="0" aria-label="Carousel slides">
+          <img src="{{S1}}" alt="Slide 1: hello again, Khushi raising a smoothie on a honey ground">
+          <img src="{{S2}}" alt="Slide 2: until 2021 I shared my artworks here, six paintings on white">
+          <img src="{{S3}}" alt="Slide 3: I went quiet. A line with 39 small peaks, then flat from 2022 to 2026 under a moon, then rising under a small sun">
+          <img src="{{S4}}" alt="Slide 4: I'm starting again. The line becomes a roller coaster with a cart, passes a sun and ends as a shelf of books">
+          <img src="{{S5}}" alt="Slide 5: I weave stories through data, turn them into code and share product stories. A thread leaves a woven swatch, loops twice and ends at a needle, above the same pattern as pixels in a browser and as an app screen">
+        </div>
+        <button class="nav prev" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="nav next" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+      <div class="meta"><div class="dots" id="dots"></div><span class="count" id="count">Slide 1 of 5</span></div>
+    </div>
+    <div class="note" id="note" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <p class="eyebrow">The thread</p>
+    <h2>Slides 3, 4 and 5, edge to edge</h2>
+    <p class="lead">The line leaves each slide at the height where it enters the next, so a swipe feels like following it.</p>
+  </div>
+  <div class="strip" tabindex="0" aria-label="Slides 3 to 5 side by side"><img src="{{S3}}" alt=""><img src="{{S4}}" alt=""><img src="{{S5}}" alt=""></div>
+</section>
+
+<section>
+  <div class="head">
+    <p class="eyebrow">Before Figma</p>
+    <h2>Four things to tell me</h2>
+  </div>
+  <ol class="asks">
+    <li>Are the dates right on slide 3?<span>I know the count (39) and the last post (12 Dec 2021). Where each peak sits is drawn, not dated. Tell me the year you started, or send the dates, and the peaks become exact.</span></li>
+    <li>Do the three peeks on slide 4 name the right things?<span>The October ride, a little sun, the feelings shelf. The captions are in your notebook voice. Change any of them.</span></li>
+    <li>Is "product stories" drawn the way you mean it?<span>I drew it as the same squares turning into an app screen. Nothing from work appears.</span></li>
+    <li>Do you want photo mock-ups anywhere?<span>The browser and the phone on slide 5 are drawn by hand to match the notebook. A real desk or laptop photo would need a picture from you.</span></li>
+  </ol>
+</section>
+</div>
+
+<script>
+(function(){
+  var NOTES=[
+    {who:"Your edit",t:"hello again !!",says:"You, larger, with the title on one line.",real:"Untouched. Exported from your Figma frame."},
+    {who:"Your edit",t:"Until 2021",says:"White ground, small title, the artworks lead.",real:"Untouched. I took this as the rule for the rest: smaller type, one thing in focus."},
+    {who:"New",t:"I went quiet.",says:"One line is the whole chart. 39 peaks for 39 posts, then flat from 2022 to 2026, then it stirs under a rising sun.",real:"Real: 39 posts, the last on 12 Dec 2021, the years to scale. Drawn: where each peak sits."},
+    {who:"New",t:"I'm starting again.",says:"The same line walks in and becomes three peeks: a month as a roller coaster, a little sun, books shelved by feeling.",real:"These are sketches of the three projects, not their real data."},
+    {who:"New",t:"From here on",says:"The line is the thread being woven. It leaves the cloth, loops twice and ends at the needle, heading off the edge. Below it: one pattern as cloth, as pixels, as an app screen.",real:"The pixels are crisp on purpose. Everything else keeps the notebook wobble. The pattern itself is made up."}
+  ];
+  var track=document.getElementById('track'),dots=document.getElementById('dots'),count=document.getElementById('count'),note=document.getElementById('note');
+  var prev=document.getElementById('prev'),next=document.getElementById('next'),n=NOTES.length,cur=-1;
+  function go(i){i=Math.max(0,Math.min(n-1,i));track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});}
+  for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.className='dot';b.id='dot-'+i;b.setAttribute('aria-label','Go to slide '+(i+1));b.addEventListener('click',function(){go(i)});dots.appendChild(b);})(i);}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
+  function show(i){
+    if(i===cur)return;cur=i;
+    count.textContent='Slide '+(i+1)+' of '+n;
+    Array.prototype.forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
+    prev.disabled=i===0;next.disabled=i===n-1;
+    var N=NOTES[i];note.textContent='';
+    var top=el('div','blk');top.appendChild(el('p','who',N.who+' · slide '+(i+1)));top.appendChild(el('h2','',N.t));note.appendChild(top);
+    var a=el('div','blk');a.appendChild(el('p','lab','What it says'));a.appendChild(el('p','',N.says));note.appendChild(a);
+    var b=el('div','blk');b.appendChild(el('p','lab',i<2?'Status':'Real or drawn'));b.appendChild(el('p','small',N.real));note.appendChild(b);
+  }
+  track.addEventListener('scroll',function(){show(Math.round(track.scrollLeft/Math.max(1,track.clientWidth)))},{passive:true});
+  prev.addEventListener('click',function(){go(cur-1)});next.addEventListener('click',function(){go(cur+1)});
+  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+  show(0);
+})();
+</script>

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&family=Shantell+Sans:wght@400;500;600&family=Sora:wght@400;500;600&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#fff}svg{display:block}
+.eb{font:600 28px 'Sora',sans-serif;letter-spacing:.16em;fill:#F3B146}.hd{font:600 60px 'DynaPuff',sans-serif;fill:#3F3B37}.sb{font:400 30px 'Sora',sans-serif;fill:#5E5E5E}
+.num{font:600 40px 'Sora',sans-serif;fill:#3F3B37;text-anchor:middle}.lab{font:500 27px 'Shantell Sans',cursive;fill:#5E5E5E;text-anchor:middle}</style></head><body>
+<svg id="live" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="hand" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="9" result="n1"/>
+<feDisplacementMap in="SourceGraphic" in2="n1" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<rect width="1080" height="1350" fill="#fff"/>
+<text class="eb" x="84" y="113">THEN</text><text class="hd" x="80" y="203">I vibe coded it.</text><text class="sb" x="84" y="270">And asked: what do I actually wear?</text>
+<g id="shelves" filter="url(#hand)"></g><g id="rail"></g><g id="labels"></g>
+<g id="syms" filter="url(#hand)" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg>
+<script src="../prototype/data.js"></script>
+<script>
+// The moving slide, drawn one frame at a time: render(t) with t in seconds. One loop is DUR seconds.
+var D=window.WARDROBE, NS='http://www.w3.org/2000/svg', A=D.states.shelf.pos, Bp=D.states.wear.pos, LB=D.states.wear.labels, N=A.length;
+var DUR=8.4, T_OUT=0.8, FLY=1.15, STAG=0.95, T_BACK=7.0, FLY2=0.9, STAG2=0.4;
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+var gB=document.getElementById('shelves'), gR=document.getElementById('rail'), gL=document.getElementById('labels'), gS=document.getElementById('syms'), syms=[];
+D.cab.concat(D.boxes,D.empty).forEach(function(b){el('rect',{x:b[0],y:b[1],width:b[2]-b[0],height:b[3]-b[1],fill:'none',stroke:'#9A9794','stroke-width':1.6},gB);});
+D.empty.forEach(function(b){el('path',{d:'M'+b[0]+' '+b[1]+'L'+b[2]+' '+b[3]+'M'+b[0]+' '+b[3]+'L'+b[2]+' '+b[1],fill:'none',stroke:'#B9B6B3','stroke-width':1.2},gB);});
+el('path',{d:'M60 432H1020M60 420V446M1020 420V446',stroke:'#2A2622','stroke-width':4,'stroke-linecap':'round',fill:'none'},gR);
+D.sym.forEach(function(s){var g=el('g',{},gS);g.innerHTML=s.g;syms.push(g);});
+var rank=[], order=A.map(function(_,i){return i;}).sort(function(a,b){return (Bp[a][0]-Bp[b][0])||(Bp[a][1]-Bp[b][1]);}); order.forEach(function(i,r){rank[i]=r/N;});
+var group=[]; LB.forEach(function(l,g){for(var i=0;i<N;i++){if(Bp[i][0]>=l.bx&&Bp[i][0]<=l.bx+l.bw)group[i]=g;}});
+var nums=LB.map(function(l){var g=el('g',{},gL);var n=el('text',{'class':'num',x:l.x,y:368},g);el('text',{'class':'lab',x:l.x,y:406},g).textContent=l.label;return n;});
+function ease(p){p=Math.max(0,Math.min(1,p));return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
+function cl(v){return Math.max(0,Math.min(1,v));}
+function render(t){
+  t=((t%DUR)+DUR)%DUR; var arrived=LB.map(function(){return 0;});
+  for(var i=0;i<N;i++){
+    var p = t<T_BACK ? ease((t-T_OUT-rank[i]*STAG)/FLY) : 1-ease((t-T_BACK-(1-rank[i])*STAG2)/FLY2);
+    var a=A[i], b=Bp[i], lift=Math.sin(Math.PI*p)*-46;
+    syms[i].setAttribute('transform','translate('+(a[0]+(b[0]-a[0])*p).toFixed(2)+','+(a[1]+(b[1]-a[1])*p+lift).toFixed(2)+') scale('+(a[2]+(b[2]-a[2])*p).toFixed(4)+')');
+    if(p>=.999) arrived[group[i]]++;
+  }
+  var out = t<T_BACK ? cl((t-T_OUT)/.45) : 1-cl((t-T_BACK-.75)/.45);       // 0 = shelves showing, 1 = rail showing
+  gB.setAttribute('opacity',(1-out).toFixed(3)); gR.setAttribute('opacity',out.toFixed(3)); gL.setAttribute('opacity',(t<T_BACK?cl((t-T_OUT-.25)/.4):1-cl((t-T_BACK)/.3)).toFixed(3));
+  nums.forEach(function(n,g){n.textContent=arrived[g];});
+}
+render(0);
+</script></body></html>

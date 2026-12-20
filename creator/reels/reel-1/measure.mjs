@@ -1,0 +1,10 @@
+import { launch } from './cdp.mjs';
+const [W, H, mobile] = [+process.argv[2], +process.argv[3], process.argv[4] === 'm'];
+const c = await launch({ width: W, height: H, port: 9401 });
+await c.send('Page.enable'); await c.send('Runtime.enable');
+await c.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile });
+const l = c.once('Page.loadEventFired'); await c.send('Page.navigate', { url: 'http://127.0.0.1:8791/index.html' }); await l;
+await c.ev('document.fonts.ready.then(()=>1)', true); await new Promise(r => setTimeout(r, 2500));
+console.log(JSON.stringify(await c.ev(`(()=>{const T=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)]};
+ return {c5:T('#c5'),ride:T('#ride'),ridewrap:T('#ridewrap'),hero:T('#hero'),heroArt:T('.hero-art'),stage:T('#stage'),sun:T('#sun'),sliders:T('#sliders'),sunread:T('#sunread')}})()`)));
+c.close();

@@ -25,7 +25,7 @@ window.PIECES = [
 
   { id:"desks", title:"My Other Desks",
     count:11, unit:"cafes", color:"#B9834E",
-    img:"img/desks.webp", w:760, h:475, href:"https://khushitaunk.github.io/gently-quantified/my-other-desks/" },
+    img:"img/desks.webp", w:760, h:475, soon:true },
 
   { id:"wardrobe", title:"I have nothing to wear",
     count:180, unit:"pieces", color:"#E0B92E",

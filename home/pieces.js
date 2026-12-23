@@ -30,7 +30,7 @@ window.PIECES = [
   { id:"wardrobe", title:"I have nothing to wear",
     count:180, unit:"pieces", color:"#E0B92E",
     strands:[["never worn",24],["rarely",70],["now and then",44],["regulars",42]],
-    img:"img/wardrobe.webp", w:800, h:710, soon:true },
+    img:"img/wardrobe.webp", w:800, h:710, href:"https://khushitaunk.github.io/gently-quantified/nothing-to-wear/" },
 
   { id:"gift", title:"Santa's Pipeline",
     count:7, unit:"toys", color:"#2F8F5B",

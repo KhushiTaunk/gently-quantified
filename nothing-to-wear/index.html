@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I have nothing to wear</title>
+<meta name="description" content="I said it so often, I decided to prove it. 180 pieces of clothing, drawn by hand as symbols, then sorted by how often I wear them. A data story by Khushi Taunk.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg stroke='%23F29A2E' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M32 4v10M32 50v10M4 32h10M50 32h10M12 12l7 7M45 45l7 7M12 52l7-7M45 19l7-7'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='12' fill='%23F4D548' stroke='%232A2622' stroke-width='3'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="I have nothing to wear">
+<meta property="og:description" content="I said it so often, I decided to prove it. 180 pieces of clothing, drawn by hand as symbols, then sorted by how often I wear them. A data story by Khushi Taunk.">
+<meta property="og:url" content="https://khushitaunk.github.io/gently-quantified/nothing-to-wear/">
+<meta property="og:image" content="https://khushitaunk.github.io/gently-quantified/nothing-to-wear/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Shantell+Sans:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One light world by choice: white paper, pencil ink, one honey accent. */
+:root{
+  --ink:#2A2622; --ink-2:#5B5752; --ink-3:#8D8882; --rule:#E7E2D9; --honey:#F3B146; --honey-soft:rgba(244,213,72,.75); --honey-ink:#8A5A00;
+  --display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif; --body:'Sora','Helvetica Neue',Arial,sans-serif; --hand:'Shantell Sans','Bradley Hand',cursive;
+  --pad:clamp(20px,5vw,72px); --gap:clamp(88px,14vh,160px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+
+/* the rail on top: a hanger slides along it as you read */
+.bar{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);pointer-events:none}
+.bar a{pointer-events:auto;font-size:13px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px}
+.bar a:hover{text-decoration:underline}
+.rail{position:fixed;left:0;right:0;top:0;height:3px;background:var(--rule);z-index:19}
+.rail i{display:block;height:100%;width:0;background:var(--ink)}
+.hanger{position:fixed;top:1px;left:0;width:26px;height:20px;margin-left:-13px;z-index:19;color:var(--ink)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+section{padding:var(--gap) 0 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--honey-ink);margin:0 0 14px}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7.4vw,104px)}
+h2{font-size:clamp(32px,4.6vw,60px)}
+.sub{font-size:clamp(16px,1.5vw,19px);color:var(--ink-2);margin:16px 0 0;max-width:46ch}
+mark{background:linear-gradient(transparent 58%,var(--honey-soft) 58%,var(--honey-soft) 92%,transparent 92%);color:inherit;padding:0 .06em}
+.fig text{font-family:var(--hand)}
+.fig{width:100%;height:auto}
+/* every handwritten caption reads 18px on a desktop: drawing units = 18 x viewBox width / drawn width */
+.fig .cap{font-size:33px;font-weight:500;fill:#3F3B37}
+.fig .cap2{font-size:28px;fill:#5E5E5E}
+.narrow .cap{font-size:19px}
+#fix .cap{font-size:23px}
+
+/* things arrive as you reach them */
+.rise{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+.rise.d1{transition-delay:.12s}.rise.d2{transition-delay:.24s}
+
+/* 1 the claim */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:72px}
+.hero .paint{border-radius:6px}
+.cue{display:flex;align-items:center;gap:10px;margin-top:36px;font-size:13px;color:var(--ink-3)}
+.cue i{width:20px;height:32px;border:1.5px solid var(--ink-3);border-radius:10px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--ink-3);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+
+/* 2 and 3: a heading beside a drawing */
+.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.duo.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.duo.flip>.txt{order:2}
+
+/* 4 the sort: the drawing stays, the questions scroll */
+.sort{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(24px,4vw,64px);align-items:start}
+.steps{padding-bottom:30svh}
+.step{min-height:92svh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.step.on{opacity:1}
+.step h3{font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.step p{margin:12px 0 0;color:var(--ink-2);max-width:34ch}
+.step .n{font-family:var(--hand);font-size:15px;color:var(--honey-ink);margin:0 0 10px}
+.pin{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+#live{width:100%;max-height:92svh}
+#live .num{font:600 40px var(--body);fill:#3F3B37;text-anchor:middle;font-variant-numeric:tabular-nums}
+#live .lab{font:500 28px var(--hand);fill:#5E5E5E;text-anchor:middle}
+#live .sym{transition:transform 1.15s cubic-bezier(.62,0,.18,1),opacity .6s ease}
+#live .fade{transition:opacity .5s ease}
+#live.still .sym,#live.still .fade{transition:none}
+
+/* 5 the answer: the same painting, drained as you scroll */
+.drain{height:230svh;margin-top:var(--gap)}
+.drain .hold{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.stack{position:relative}
+.stack img{width:100%;border-radius:6px}
+.stack img+img{position:absolute;inset:0;opacity:0}
+.tally{display:flex;gap:28px;margin-top:28px}
+.tally div{font-size:13px;color:var(--ink-2)}
+.tally b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(36px,4vw,54px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 6 small truths */
+.center{text-align:center}
+.center .sub{margin-left:auto;margin-right:auto}
+.narrow{max-width:760px;margin:36px auto 0}
+
+/* 7 the correction */
+.fix{text-align:center;padding-top:calc(var(--gap) + 120px)}
+.quote{position:relative;display:inline-block;font-family:var(--display);font-weight:800;font-size:clamp(40px,7.6vw,108px);line-height:1.04;letter-spacing:-.025em;margin:84px 0 0}
+.struck{position:relative;display:inline-block}
+.struck svg{position:absolute;left:-6%;top:44%;width:112%;height:.3em;overflow:visible;clip-path:inset(-50% 100% -50% 0);transition:clip-path .7s ease .3s}
+.fix.in .struck svg{clip-path:inset(-50% -2% -50% 0)}
+.struck path{stroke:var(--honey);stroke-width:9;fill:none;stroke-linecap:round}
+.above{position:absolute;left:50%;bottom:92%;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;font-family:var(--hand);font-weight:600;font-size:.42em;letter-spacing:0;color:#E0962A;opacity:0;transition:opacity .5s ease .9s}
+.fix.in .above{opacity:1}
+
+/* 8 the bill */
+.bill{background:var(--honey);margin-top:var(--gap);padding:var(--gap) 0;overflow:hidden}
+.bill .eyebrow{color:#fff}
+.slot{max-width:520px;margin:40px auto 0;overflow:hidden;border-top:6px solid var(--ink);border-radius:2px}
+.slot svg{transform:translateY(-100%);transition:transform 1.6s cubic-bezier(.3,.7,.2,1) .2s}
+.bill.in .slot svg{transform:none}
+.send{font-family:var(--hand);font-size:18px;font-weight:500;margin:28px 0 0}
+
+footer{padding:44px var(--pad) 56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .hero,.duo,.duo.flip,.sort,.drain .hold{grid-template-columns:minmax(0,1fr)}
+  .hero{align-content:center;padding-top:88px}
+  .duo.flip>.txt{order:0}
+  .sort{display:flex;flex-direction:column}
+  .pin{order:-1;height:58svh;top:44px;background:#fff;z-index:1;align-items:flex-start}
+  .steps{margin-top:-20svh}
+  #live{max-height:56svh}
+  .steps{position:relative;z-index:2}
+  .step{min-height:80svh;justify-content:flex-end;opacity:1}
+  .step>div{background:rgba(255,255,255,.94);border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;margin-bottom:6svh}
+  .drain .hold{align-content:center}
+  .tally{margin-top:18px}
+  .fix{padding-top:calc(var(--gap) + 64px)}
+}
+@media (max-width:520px){   /* small drawings: captions keep about 14px */
+  .narrow .cap{font-size:33px}
+  #fix .cap{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise{opacity:1;transform:none;transition:none}
+  #live .sym,#live .fade,.struck svg,.above,.slot svg{transition:none}
+  .cue i::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+<svg class="hanger" id="hanger" viewBox="0 0 26 20" aria-hidden="true"><path d="M13 3a2 2 0 1 1 2 2c-1.4 0-2 .8-2 2v1L2.5 15.5c-.9.7-.4 2 .7 2h19.6c1.1 0 1.6-1.3.7-2L13 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="bar"><a id="home" href="../home/">&larr; Gently Quantified</a></div>
+
+<main>
+  <!-- 1 the claim -->
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">My wardrobe, in data</p>
+      <h1>&ldquo;I have <mark>nothing</mark> to wear.&rdquo;</h1>
+      <p class="sub">I said it so often, I decided to prove it.</p>
+      <div class="cue"><i></i>Scroll to open the wardrobe</div>
+    </div>
+    <img class="paint" src="img/paint-all.webp" width="1080" height="959" fetchpriority="high" alt="A watercolour of an open wardrobe, packed with hanging clothes and folded stacks in every colour.">
+  </div>
+
+  <!-- 2 the count -->
+  <section class="wrap duo flip">
+    <div class="txt rise">
+      <p class="eyebrow">So I counted</p>
+      <h2>I drew every piece I own.</h2>
+      <p class="sub">Two notebook pages. One symbol for every piece.</p>
+    </div>
+    <svg class="fig rise d1" viewBox="0 400 1080 950" role="img" aria-label="Two notebook pages hanging from a red line. Each box is a shelf of the wardrobe and holds one hand-drawn symbol per piece. A crossed box is a drawer kept shut.">
+      <image href="img/notebook.webp" width="1080" height="1350"/>
+      <text x="836" y="506" class="cap" text-anchor="middle">a cross is a drawer</text>
+      <text x="836" y="546" class="cap2" text-anchor="middle">I kept shut</text>
+      <text x="236" y="1232" class="cap" text-anchor="middle">every box</text>
+      <text x="236" y="1272" class="cap2" text-anchor="middle">is a shelf of my wardrobe</text>
+    </svg>
+  </section>
+
+  <!-- 3 the key -->
+  <section class="wrap duo">
+    <div class="txt rise">
+      <p class="eyebrow">How to read one</p>
+      <h2>Every shape is one piece.</h2>
+      <p class="sub">Each one says four things. Take this yellow gown.</p>
+    </div>
+    <svg class="fig rise d1" viewBox="0 390 1080 940" role="img" aria-label="A yellow evening gown beside its symbol. The shape is the kind of garment: a triangle is a dress. The outline is its real colour. The lines inside are the type of outfit. The leaves below show how often it is worn. Five shapes: dress, ethnic wear, top, bottom, scarf.">
+      <image href="img/key.webp" width="1080" height="1350"/>
+      <g text-anchor="middle">
+        <text x="516" y="500" class="cap">1. its shape</text><text x="516" y="540" class="cap2">a triangle is a dress</text>
+        <text x="516" y="624" class="cap">2. its outline</text><text x="516" y="664" class="cap2">the real colour</text>
+        <text x="516" y="748" class="cap">3. the lines inside</text><text x="516" y="788" class="cap2">the type of outfit</text>
+        <text x="510" y="828" font-size="28" font-weight="500" fill="#C98A1B">here, an evening gown</text>
+        <text x="516" y="906" class="cap">4. its leaves</text><text x="516" y="946" class="cap2">how often I wear it</text>
+        <text x="150" y="1296" font-size="28" fill="#3F3B37">dress</text><text x="345" y="1296" font-size="28" fill="#3F3B37">ethnic wear</text><text x="540" y="1296" font-size="28" fill="#3F3B37">top</text><text x="735" y="1296" font-size="28" fill="#3F3B37">bottom</text><text x="930" y="1296" font-size="28" fill="#3F3B37">scarf</text>
+      </g>
+      <text x="84" y="1124" class="cap2">five shapes for five kinds of clothes, each with its own lines inside</text>
+    </svg>
+  </section>
+
+  <!-- 4 the sort -->
+  <section class="wrap sort" id="sort">
+    <div class="steps">
+      <div class="step" data-state="shelf"><div>
+        <p class="n">then I vibe coded it</p>
+        <h3>Every symbol, on the shelf it lives on.</h3>
+        <p>The same boxes as the notebook page. Keep scrolling and they leave.</p>
+      </div></div>
+      <div class="step" data-state="wear"><div>
+        <p class="n">the real question</p>
+        <h3>What do I <mark>actually</mark> wear?</h3>
+        <p>Sorted by their leaves. Most of the rail is clothes I rarely reach for.</p>
+      </div></div>
+      <div class="step" data-state="kind"><div>
+        <p class="n">by kind</p>
+        <h3>Almost half of it is tops.</h3>
+        <p>85 of them. Scarves barely make a column.</p>
+      </div></div>
+      <div class="step" data-state="colour"><div>
+        <p class="n">by colour</p>
+        <h3>White wins, with 40 pieces.</h3>
+        <p>For someone who draws in every colour, I dress quietly.</p>
+      </div></div>
+      <div class="step" data-state="wear" data-only="3"><div>
+        <p class="n">back to the leaves</p>
+        <h3>Only 42 are <mark>regulars</mark>.</h3>
+        <p>Everything else steps back.</p>
+      </div></div>
+    </div>
+    <div class="pin">
+      <svg id="live" viewBox="40 320 1000 990" role="img" aria-label="All the wardrobe symbols leave their shelves and hang from one rail, sorted by how often each is worn: 24 untouched, 70 rarely, 44 now and then, 42 regulars. They re-sort by kind and by colour as you scroll.">
+        <defs>
+          <filter id="hand" x="-3%" y="-3%" width="106%" height="106%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="9" result="n1"/>
+            <feDisplacementMap in="SourceGraphic" in2="n1" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <g id="shelves" class="fade" filter="url(#hand)"></g>
+        <g id="rail" class="fade" opacity="0"></g>
+        <g id="labels"></g>
+        <g id="syms" filter="url(#hand)" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 5 the answer -->
+  <div class="drain" id="drain">
+    <div class="wrap hold">
+      <div>
+        <p class="eyebrow">The answer</p>
+        <h2>This is the wardrobe I <mark>actually</mark> wear.</h2>
+        <div class="tally"><div><b id="tWear">42</b>regulars, in colour</div><div><b id="tWait">138</b>mostly waiting</div></div>
+      </div>
+      <div class="stack">
+        <img src="img/paint-all.webp" width="1080" height="959" alt="The full painted wardrobe, every piece in colour.">
+        <img id="drained" src="img/paint-regulars.webp" width="1080" height="959" alt="The same wardrobe with only the 42 regulars in colour. Every other piece is bare paper.">
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 small truths -->
+  <section class="wrap center">
+    <p class="eyebrow rise">What the leaves said</p>
+    <h2 class="rise">Three small truths.</h2>
+    <p class="sub rise d1">More leaves, more wear. No leaves, never worn.</p>
+    <svg class="fig narrow rise d2" viewBox="140 400 800 860" role="img" aria-label="Six plazo symbols, each with a full set of leaves: every plazo is a regular. Four jumpsuit symbols, three without leaves: three never worn. Three black jacket symbols without leaves: zero outings.">
+      <image href="img/truths.webp" width="1080" height="1350"/>
+      <g text-anchor="middle">
+        <text class="cap" x="540" y="638">every plazo I own is a regular</text>
+        <text class="cap" x="540" y="928">four jumpsuits, three never worn</text>
+        <text class="cap" x="540" y="1218">three black jackets, zero outings</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 7 the correction -->
+  <section class="wrap fix" id="fix">
+    <p class="eyebrow">Correction</p>
+    <p class="quote">&ldquo;I have <span class="struck">nothing<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6 C 22 2, 40 9, 60 5 S 88 3, 99 6" vector-effect="non-scaling-stroke"/></svg><span class="above"><span id="total">180</span> things</span></span><br>to wear.&rdquo;</p>
+    <svg class="fig narrow" viewBox="60 560 960 720" role="img" aria-label="The 24 pieces never worn, each symbol drawn with half-closed eyes, watching.">
+      <image href="img/watching.webp" width="1080" height="1350"/>
+      <text class="cap" x="540" y="1244" text-anchor="middle">the 24 I have never worn, watching me say it</text>
+    </svg>
+  </section>
+
+  <!-- 8 the bill -->
+  <div class="bill center" id="bill">
+    <div class="wrap">
+      <p class="eyebrow">The bill</p>
+      <h2>The receipt is in.</h2>
+      <div class="slot">
+        <svg viewBox="170 275 740 830" role="img" aria-label="A till receipt for my wardrobe, counted by hand, one symbol each. Pieces owned 180. Regulars 42. Now and then 44. Rarely 70. Never worn 24. Excuses left 0. I have nothing to wear: claim declined.">
+          <image href="img/receipt.webp" width="1080" height="1350"/>
+        </svg>
+      </div>
+      <p class="send">send this to someone who says it too</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Drawn by hand, sorted in code. A Gently Quantified data story by Khushi Taunk.</span>
+  <a href="../home/">More data stories &rarr;</a>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D=window.WARDROBE, NS="http://www.w3.org/2000/svg", live=document.getElementById("live");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+  /* ---- the sort ---- */
+  var syms=[], gS=document.getElementById("syms"), gB=document.getElementById("shelves"), gR=document.getElementById("rail"), gL=document.getElementById("labels"), settle=null, cur="";
+  D.cab.concat(D.boxes,D.empty).forEach(function(b){el("rect",{x:b[0],y:b[1],width:b[2]-b[0],height:b[3]-b[1],fill:"none",stroke:"#9A9794","stroke-width":1.6},gB)});
+  D.empty.forEach(function(b){el("path",{d:"M"+b[0]+" "+b[1]+"L"+b[2]+" "+b[3]+"M"+b[0]+" "+b[3]+"L"+b[2]+" "+b[1],fill:"none",stroke:"#B9B6B3","stroke-width":1.2},gB)});
+  el("path",{d:"M60 432H1020M60 420V446M1020 420V446",stroke:"#2A2622","stroke-width":4,"stroke-linecap":"round",fill:"none"},gR);
+  D.sym.forEach(function(s){var g=el("g",{"class":"sym"},gS);g.innerHTML=s.g;syms.push(g)});
+
+  function setState(name,only,instant){
+    var key=name+"|"+(only||""); if(key===cur) return; var moved=cur.split("|")[0]!==name; cur=key;
+    var st=D.states[name], pos=st.pos, still=instant||reduce;
+    live.classList.toggle("still",!!still);
+    clearTimeout(settle);
+    if(moved && !still){gS.removeAttribute("filter"); settle=setTimeout(function(){gS.setAttribute("filter","url(#hand)")},2300)}   /* the wobble rests while 180 pieces are in the air */
+    else if(still) gS.setAttribute("filter","url(#hand)");
+    var rank=pos.map(function(p,i){return i}).sort(function(a,b){return (pos[a][0]-pos[b][0])||(pos[a][1]-pos[b][1])});
+    rank.forEach(function(i,r){
+      var p=pos[i], g=syms[i];
+      g.style.transitionDelay=(still||!moved?0:(r/rank.length*.9))+"s";
+      g.style.transform="translate("+p[0]+"px,"+p[1]+"px) scale("+p[2]+")";
+      g.style.opacity=(only!=null && only!=="" && D.sym[i].lv!==+only) ? .14 : 1;
+    });
+    gB.setAttribute("opacity",name==="shelf"?1:0); gR.setAttribute("opacity",name==="shelf"?0:1);
+    gL.innerHTML="";
+    st.labels.forEach(function(l,k){
+      var dim=(only!=null && only!=="" && k!==+only) ? .25 : 1, g=el("g",{"class":"fade",opacity:dim},gL);
+      el("text",{"class":"num",x:l.x,y:l.label?368:404},g).textContent=l.n;
+      if(l.label) el("text",{"class":"lab",x:l.x,y:406},g).textContent=l.label;
+    });
+  }
+  setState("shelf","",true);
+
+  /* ---- everything that follows the scroll, worked out from positions every time ---- */
+  var steps=[].slice.call(document.querySelectorAll(".step")), drain=document.getElementById("drain"), drained=document.getElementById("drained"),
+      fill=document.getElementById("railFill"), hanger=document.getElementById("hanger"), tWear=document.getElementById("tWear"), tWait=document.getElementById("tWait");
+  var narrow=window.matchMedia("(max-width:860px)");
+  function onScroll(){
+    var vh=window.innerHeight, max=document.documentElement.scrollHeight-vh, p=max>0?clamp(window.scrollY/max,0,1):0;
+    fill.style.width=(p*100)+"%"; hanger.style.left=(p*100)+"%";
+    /* the step whose middle is nearest the middle of the screen */
+    var best=0, bd=1e9;
+    steps.forEach(function(s,i){var r=s.getBoundingClientRect(), d=Math.abs((r.top+r.bottom)/2-vh*.55); if(d<bd){bd=d;best=i}});
+    steps.forEach(function(s,i){s.classList.toggle("on",i===best)});
+    setState(steps[best].dataset.state, steps[best].dataset.only||"");
+    /* the painting drains */
+    var r=drain.getBoundingClientRect(), q=clamp((-r.top)/(r.height-vh),0,1), k=clamp((q-.12)/.6,0,1);
+    drained.style.opacity=reduce?1:k;
+  }
+  window.addEventListener("scroll",onScroll,{passive:true}); window.addEventListener("resize",onScroll); onScroll();
+
+  /* ---- arrivals ---- */
+  var total=document.getElementById("total"), counted=false;
+  function countUp(){
+    if(counted) return; counted=true; if(reduce){total.textContent=180;return}
+    var t0=null; total.textContent=0;
+    function tick(t){if(!t0)t0=t; var e=clamp((t-t0-900)/1100,0,1); total.textContent=Math.round(180*(1-Math.pow(1-e,3))); if(e<1) requestAnimationFrame(tick)}
+    requestAnimationFrame(tick);
+  }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting) return; e.target.classList.add("in"); if(e.target.id==="fix") countUp(); io.unobserve(e.target);
+    })},{threshold:.3});
+    [].forEach.call(document.querySelectorAll(".rise,#fix,#bill"),function(n){io.observe(n)});
+  } else { [].forEach.call(document.querySelectorAll(".rise,#fix,#bill"),function(n){n.classList.add("in")}) }
+})();
+</script>
+</body>
+</html>

@@ -15,43 +15,37 @@
 window.SITE = "https://khushitaunk.com";
 
 window.PIECES = [
-  { id:"story", title:"The story of my weeks", kind:"Scroll story", year:"2026",
+  { id:"story", title:"The story of my weeks",
     count:6, unit:"chapters", color:"#D9503F",
-    line:"From checkboxes to roller coasters, told as you scroll.",
-    img:"img/story.jpg", href:"https://khushitaunk.github.io/gently-quantified/" },
+    img:"img/story.webp", w:760, h:399, href:"https://khushitaunk.github.io/gently-quantified/" },
 
-  { id:"shelf", title:"Shelf Aware", kind:"Walk-through library", year:"2026",
+  { id:"shelf", title:"Shelf Aware",
     count:25, unit:"books", color:"#8A6FE0",
-    line:"Every book, shelved by the feelings it left behind.",
-    img:"img/shelf.jpg", href:"https://khushitaunk.github.io/gently-quantified/shelf-aware/" },
+    img:"img/shelf.webp", w:760, h:506, href:"https://khushitaunk.github.io/gently-quantified/shelf-aware/" },
 
-  { id:"desks", title:"My Other Desks", kind:"Map", year:"2026",
+  { id:"desks", title:"My Other Desks",
     count:11, unit:"cafes", color:"#B9834E",
-    line:"The cafes I work from, mapped from my front door.",
-    img:"img/desks.jpg", href:"https://khushitaunk.github.io/gently-quantified/my-other-desks/" },
+    img:"img/desks.webp", w:760, h:475, href:"https://khushitaunk.github.io/gently-quantified/my-other-desks/" },
 
-  { id:"wardrobe", title:"I have nothing to wear", kind:"Painted, drawn, sorted", year:"2026",
+  { id:"wardrobe", title:"I have nothing to wear",
     count:180, unit:"pieces", color:"#E0B92E",
     strands:[["never worn",24],["rarely",70],["now and then",44],["regulars",42]],
-    line:"I said it so often, I decided to prove it.",
-    img:"img/wardrobe.jpg", soon:true },
+    img:"img/wardrobe.webp", w:800, h:710, soon:true },
 
-  { id:"gift", title:"Santa's Pipeline", kind:"Playable gift", year:"2026",
+  { id:"gift", title:"Santa's Pipeline",
     count:7, unit:"toys", color:"#2F8F5B",
-    line:"Seven gifts. Each one opens into a chart you can play.",
-    img:"img/gift.jpg", href:"https://khushitaunk.github.io/gently-quantified/santas-pipeline/" },
+    img:"img/gift.webp", w:640, h:335, href:"https://khushitaunk.github.io/gently-quantified/santas-pipeline/" },
 
-  { id:"notebook", title:"A peek into my notebook", kind:"Drawn by hand", year:"2025 to 2026",
+  { id:"notebook", title:"A peek into my notebook",
     color:"#EE7C8A", notebook:true,
-    line:"Every week and every month, drawn a new way.",
-    img:"img/notebook-photo.jpg", href:"#notebook" }
+    img:"img/notebook-photo.webp", w:758, h:760, href:"#notebook" }
 ];
 
 window.NOTEBOOK = [
-  { title:"The weekly pages", meta:"May 2025 to Sep 2026 · 17 pages", img:"img/notebook-photo.jpg",
+  { title:"The weekly pages", meta:"May 2025 to Sep 2026 · 17 pages", img:"img/notebook-photo.webp", w:758, h:760,
     href:"https://khushitaunk.github.io/gently-quantified/sketches.html" },
-  { title:"October, as a roller coaster", meta:"Oct 2026 · The Ride and the Rumble", img:"img/october.jpg" },
-  { title:"November, as a board game", meta:"Nov 2026 · four sketches", img:"img/november.jpg" },
+  { title:"October, as a roller coaster", meta:"Oct 2026 · The Ride and the Rumble", img:"img/october.webp", w:760, h:234 },
+  { title:"November, as a board game", meta:"Nov 2026 · four sketches", img:"img/november.webp", w:760, h:542 },
   { title:"December", meta:"still being drawn", img:"", href:"" }
 ];
 

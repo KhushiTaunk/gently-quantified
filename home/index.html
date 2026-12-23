@@ -15,17 +15,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Sora:wght@400;500;600&family=Shantell+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Sora:wght@400;500;600&family=Shantell+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout idea: one sky that turns from day to night around a portrait, then three quiet
-   scenes on white paper: a filter, a gallery, a knotted cord. Words stay few, drawings carry it. */
+   scenes on white paper: a filter, a pin board, a knotted cord. Words stay few, drawings carry it. */
 :root{
-  --bg:#FFFFFF; --ink:#2A2622; --ink-2:#5B5752; --ink-3:#8E8882; --rule:#E6E3DE; --paper:#FFFFFF; --sky:#FFF1C9;
+  --bg:#FFFFFF; --ink:#2A2622; --ink-2:#5B5752; --ink-3:#8E8882; --paper:#FFFFFF; --sky:#FFF1C9;
   --thread:#D9503F; --hl:#FBE88A; --board:#20463A;
   --font-display:"Bricolage Grotesque","Sora",system-ui,sans-serif;
   --font-hand:"Shantell Sans","Bradley Hand","Noteworthy",cursive;
   --font-body:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --gap-section:120px; --gap-title:36px;
+  --gap-section:220px; --gap-title:36px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -36,8 +36,6 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2.5px solid #3F9BE0;outline-offset:3px;border-radius:6px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
-.hand{font-family:var(--font-hand)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* thread down the left edge: its length is how far you have scrolled */
 .thread{position:fixed;left:16px;top:0;bottom:0;width:14px;pointer-events:none;z-index:5}
@@ -78,12 +76,11 @@ h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--hlc,var
 .sky::after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:2.4px solid var(--ink);filter:url(#wob-l)}
 .disc{position:absolute;left:50%;bottom:0;width:calc(var(--R)*2.3);height:calc(var(--R)*2.3);margin:0 0 calc(var(--R)*-1.15) calc(var(--R)*-1.15);border-radius:50%;background:var(--sky)}
 .dial{position:absolute;left:50%;bottom:0;width:calc(var(--R)*2.3);height:calc(var(--R)*2.3);margin:0 0 calc(var(--R)*-1.15) calc(var(--R)*-1.15);transform:rotate(var(--rot,0deg))}
-.wheel{position:absolute;left:50%;bottom:0;width:0;height:0}
+.wheel{position:absolute;left:50%;bottom:0;width:0;height:0;z-index:2}
 .rider{--sz:.3;--rad:.95;position:absolute;left:0;top:0;width:calc(var(--R)*var(--sz));height:calc(var(--R)*var(--sz));margin:calc(var(--R)*var(--sz)*-.5);
   transform:rotate(calc(var(--a)*1deg + var(--rot,0deg))) translateY(calc(var(--R)*var(--rad)*-1)) rotate(calc(var(--a)*-1deg - var(--rot,0deg)))}
 .rider svg{width:100%;height:100%;display:block}
 .me{position:absolute;left:50%;bottom:0;width:calc(var(--R)*1.02);height:auto;transform:translateX(-59%)}
-.wheel{z-index:2}
 
 /* sections on paper */
 section{padding-top:var(--gap-section)}
@@ -104,8 +101,6 @@ h2 em{font-style:normal;background:linear-gradient(transparent 58%,var(--hl) 58%
 .tw{font-family:var(--font-hand);fill:var(--ink-2);stroke:none}
 
 /* scene three: the pin board */
-.gal{display:none}
-.gal.on{display:block}
 .item{display:block;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;text-align:left;width:100%}
 
 .board{position:relative;background:var(--board);background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px);background-size:7px 7px;border:10px solid #B58A57;outline:2px solid var(--ink);border-radius:8px;padding:56px 52px 44px}
@@ -145,7 +140,7 @@ h2 em{font-style:normal;background:linear-gradient(transparent 58%,var(--hl) 58%
 .cords .yr{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:.12em;fill:var(--ink-2)}
 
 /* footer */
-footer{margin-top:var(--gap-section);padding:40px 0 56px;position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
+footer{margin-top:calc(var(--gap-section)*.6);padding:40px 0 56px;position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
 footer::before{content:"";position:absolute;left:0;right:0;top:0;border-top:2px solid var(--ink);filter:url(#wob-l)}
 .fin{font-family:var(--font-display);font-weight:800;font-size:clamp(24px,3vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0;max-width:16ch}
 .links{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
@@ -153,7 +148,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;border-top:2px 
 .pulled{font-family:var(--font-hand);font-size:15px;color:var(--ink-2);margin:10px 0 0;flex-basis:100%}
 
 @media (max-width:900px){
-  :root{--gap-section:84px;--gap-title:26px}
+  :root{--gap-section:140px;--gap-title:26px}
   .wrap{padding:0 20px}
   .stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:26px;justify-items:center}
   .say{justify-self:stretch}
@@ -161,12 +156,14 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;border-top:2px 
   .pour{grid-template-columns:1fr}
   .pins{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 26px}
   .board{padding:40px 22px 30px}
-  .index .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
   .leafs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .doors{gap:16px}
 }
 @media (max-width:520px){
-  .pins,.index .cells{grid-template-columns:1fr}
+  .mast{gap:12px}
+  .brand{font-size:17px}
+  .doors{gap:14px;font-size:13px}
+  .pins{grid-template-columns:1fr}
   .board .card{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -209,7 +206,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;border-top:2px 
         <div class="disc"></div>
         <div class="dial" id="dial"></div>
         <div class="wheel" id="wheel"></div>
-        <img class="me" src="img/khushi-cutout.png" alt="Khushi, smiling, raising a berry smoothie" width="900" height="752">
+        <img class="me" src="img/khushi-cutout.webp" alt="Khushi, smiling, raising a berry smoothie" width="720" height="602" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -228,7 +225,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;border-top:2px 
     <div class="head">
       <h2>The <em>data stories</em> so far</h2>
     </div>
-    <div class="gal board on" id="g-board"><svg class="string" id="string" aria-hidden="true"></svg><div class="pins" id="pins"></div></div>
+    <div class="board" id="g-board"><svg class="string" id="string" aria-hidden="true"></svg><div class="pins" id="pins"></div></div>
   </section>
 
   <section id="count">
@@ -362,15 +359,12 @@ function draw(name, f){return '<svg viewBox="0 0 120 120" aria-hidden="true">'+G
   $("dial").innerHTML='<svg viewBox="-115 -115 230 230" width="100%" height="100%" aria-hidden="true">'+t+'</svg>';
 
   var riders=[].slice.call(document.querySelectorAll(".rider")), root=document.documentElement.style;
-  var DAY={bg:"#FFFFFF",ink:"#2A2622","ink-2":"#5B5752","ink-3":"#8E8882",rule:"#E6E3DE",paper:"#FFFFFF",sky:"#FFF1C9"};
-  var NIGHT={bg:"#101226",ink:"#F4EFE6","ink-2":"#C9C4D6","ink-3":"#8F8CA8",rule:"#2C2F52",paper:"#1B1E3F",sky:"#1B1E46"};
+  var DAY={bg:"#FFFFFF",ink:"#2A2622","ink-2":"#5B5752","ink-3":"#8E8882",paper:"#FFFFFF",sky:"#FFF1C9"};
+  var NIGHT={bg:"#101226",ink:"#F4EFE6","ink-2":"#C9C4D6","ink-3":"#8F8CA8",paper:"#1B1E3F",sky:"#1B1E46"};
   var DUSK={bg:"#F9C9A4",sky:"#F2957E",paper:"#F9C9A4"};
   function mix(a,b,t){var o="#";for(var k=1;k<7;k+=2){var x=parseInt(a.substr(k,2),16),y=parseInt(b.substr(k,2),16);o+=("0"+Math.round(x+(y-x)*t).toString(16)).slice(-2)}return o}
   var ease=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
-  var turn=$("turn"), px=0, lastY=window.scrollY||0;
-  function frame(){
-    var r=turn.getBoundingClientRect(), vh=window.innerHeight, p=clamp(-r.top/Math.max(1,r.height-vh),0,1);
-    var t=ease(clamp((p-.08)/.62,0,1)), dawn=clamp((r.bottom-vh*.3)/(vh*.55),0,1), n=t*dawn;
+  function scene(t,n){
     /* day, a short sunset, then night: the ink flips while the words are away */
     var flip=clamp((n-.46)/.14,0,1), k;
     for(k in DAY){
@@ -382,19 +376,28 @@ function draw(name, f){return '<svg viewBox="0 0 120 120" aria-hidden="true">'+G
     var d=clamp(1-t/.42,0,1), g=clamp((t-.58)/.42,0,1);
     $("sayDay").style.opacity=d; $("sayDay").style.transform="translateY("+((1-d)*-46)+"px) rotate("+((1-d)*-5)+"deg)"; $("sayDay").style.pointerEvents=d<.5?"none":"";
     $("sayNight").style.opacity=g; $("sayNight").style.transform="translateY("+((1-g)*46)+"px) rotate("+((1-g)*5)+"deg)";
+  }
+  var turn=$("turn"), px=0, lastY=window.scrollY||0, queued=0, was="";
+  function frame(){
+    queued=0;
+    var r=turn.getBoundingClientRect(), vh=window.innerHeight, p=clamp(-r.top/Math.max(1,r.height-vh),0,1);
+    var t=ease(clamp((p-.08)/.62,0,1)), dawn=clamp((r.bottom-vh*.3)/(vh*.55),0,1), n=t*dawn;
+    /* past the scene nothing here moves, so it is left alone */
+    var key=t.toFixed(4)+n.toFixed(4); if(key!==was){ was=key; scene(t,n) }
     /* the thread */
     var y=window.scrollY||0, de=document.documentElement, f=y/Math.max(1,de.scrollHeight-vh), top=clamp(f,0,1)*(vh-40);
     px+=Math.abs(y-lastY); lastY=y;
     $("th").style.height=top+"px"; $("thn").style.top=top+"px";
     $("pulled").textContent=px>400 ? "You pulled "+(px*0.0002646).toFixed(1)+" m of red thread to get here." : "";
   }
-  window.addEventListener("scroll",frame,{passive:true}); window.addEventListener("resize",frame); frame();
+  function ask(){if(!queued) queued=requestAnimationFrame(frame)}
+  window.addEventListener("scroll",ask,{passive:true}); window.addEventListener("resize",ask); frame();
 })();
 
 /* ============ scene two: the filter ============ */
 (function(){
   var T=[["work days","laptop",C.work,"a work day"],["cafe tables","cup",C.coffee,"a cafe table"],["books","book",C.violet,"a book"],["outfits","hanger",C.gold,"an outfit"],["walks","shoe",C.lilac,"a walk"],["dance nights","dance",C.misc,"a dance night"]];
-  var W=520, BASE=560, U=20, CAP=8, colX=function(i){return 168+i*32}, NS="http://www.w3.org/2000/svg";
+  var BASE=560, U=20, CAP=8, colX=function(i){return 168+i*32}, NS="http://www.w3.org/2000/svg";
   var mesh="", i;
   for(i=0;i<7;i++){var x=150+i*37; mesh+='<path d="M'+x+' 214 Q'+n1(260+(x-260)*.55)+' 262 '+n1(260+(x-260)*.2)+' 280" stroke-width="1.1"/>'}
   mesh+='<path d="M136 234 Q260 268 384 234 M160 256 Q260 286 360 256" stroke-width="1.1"/>';
@@ -418,7 +421,7 @@ function draw(name, f){return '<svg viewBox="0 0 120 120" aria-hidden="true">'+G
   function land(k){cnt[k]++; stack.appendChild(sq(k,colX(k),slotY(cnt[k])))}
   [3,2,1,2,1,1].forEach(function(n,k){for(var j=0;j<n;j++) land(k)});
   if(reduce) return;
-  var toks=[], drs=[], last=0, hold=0, order=0;
+  var toks=[], drs=[], last=0, hold=0, order=0, awake=false, slept=0;
   function spawn(now){
     var k=(order++*5+Math.floor(Math.random()*3))%6;
     if(cnt[k]+pend[k]>=CAP) return;
@@ -445,22 +448,28 @@ function draw(name, f){return '<svg viewBox="0 0 120 120" aria-hidden="true">'+G
       hold=1;
       setTimeout(function(){stack.style.opacity=0; setTimeout(function(){stack.innerHTML=""; cnt=[0,0,0,0,0,0]; stack.style.opacity=1; hold=0},700)},2200);
     }
-    requestAnimationFrame(tick);
+    if(awake) requestAnimationFrame(tick); else slept=now;
   }
-  requestAnimationFrame(tick);
+  /* it only runs while it is on screen; what was falling picks up where it stopped */
+  new IntersectionObserver(function(es){
+    var on=es[es.length-1].isIntersecting; if(on===awake) return; awake=on;
+    if(on) requestAnimationFrame(function(now){
+      if(slept){var gap=now-slept; toks.concat(drs).forEach(function(o){o.t0+=gap}); slept=0}
+      tick(now);
+    });
+  }).observe($("pour"));
 })();
 
 /* ============ scene three: the pin board ============ */
 (function(){
-  var rot=[-2.2,1.6,-1.2,1.9,-1.6,2.3], dy=[0,14,-4,6,-8,10], wid=[330,270,290,210,250,250], drop=[0,26,8,30,4,18];
+  var rot=[-2.2,1.6,-1.2,1.9,-1.6,2.3], dy=[0,14,-4,6,-8,10];
   var board="", menu="";
   function meta(p){return p.soon ? "opening soon" : p.count ? p.count+" "+p.unit : "2 years"}
   P.forEach(function(p,i){
     var open = p.notebook ? ' href="#notebook" data-nb="1"' : ' href="'+p.href+'" target="_blank" rel="noopener"';
-    var pos = (p.pos||"center")+";--fit:"+(p.fit||"cover");
     var tag=p.soon?"span":"a"; if(p.soon) open="";
-    board+='<'+tag+' class="item"'+open+' style="--r:'+rot[i]+'deg;--dy:'+dy[i]+'px;--c:'+p.color+';--pos:'+pos+'"><i class="pinhead"></i>'+
-           '<div class="print"><img src="'+p.img+'" alt="" loading="lazy"></div><div class="card">'+p.title+'<small>'+meta(p)+'</small></div></'+tag+'>';
+    board+='<'+tag+' class="item"'+open+' style="--r:'+rot[i]+'deg;--dy:'+dy[i]+'px;--c:'+p.color+'"><i class="pinhead"></i>'+
+           '<div class="print"><img src="'+p.img+'" width="'+p.w+'" height="'+p.h+'" alt="" loading="lazy"></div><div class="card">'+p.title+'<small>'+meta(p)+'</small></div></'+tag+'>';
     menu+='<li><'+tag+(p.soon?' class="soon"':open)+'>'+p.title+'<span>'+meta(p)+'</span></'+tag+'></li>';
   });
   $("pins").innerHTML=board; $("menuList").innerHTML=menu;
@@ -468,7 +477,7 @@ function draw(name, f){return '<svg viewBox="0 0 120 120" aria-hidden="true">'+G
 
   /* the red string on the board, pin to pin */
   function string(){
-    var b=$("g-board"), s=$("string"); if(!b.classList.contains("on")) return;
+    var b=$("g-board"), s=$("string");
     var br=b.getBoundingClientRect(), pts=[].map.call(b.querySelectorAll(".pinhead"),function(e){var r=e.getBoundingClientRect();return [r.left-br.left+r.width/2-10, r.top-br.top+r.height/2-10]});
     var cols=getComputedStyle($("pins")).gridTemplateColumns.split(" ").length, ord=[], i;
     for(i=0;i<pts.length;i++){var row=Math.floor(i/cols), c=i%cols; ord.push(row%2 ? row*cols+(Math.min(cols,pts.length-row*cols)-1-c) : i)}
@@ -478,12 +487,12 @@ function draw(name, f){return '<svg viewBox="0 0 120 120" aria-hidden="true">'+G
     s.setAttribute("viewBox","0 0 "+br.width+" "+br.height);
     s.innerHTML='<path d="'+d+'" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2.4" transform="translate(2 4)"/><path d="'+d+'" fill="none" stroke="#FF6A55" stroke-width="2.4" stroke-linecap="round"/>';
   }
-  window.addEventListener("resize",string); window.addEventListener("load",string); [].forEach.call(document.querySelectorAll("#pins img"),function(im){im.addEventListener("load",string)}); setTimeout(string,60); setTimeout(string,900);
+  window.addEventListener("resize",string); window.addEventListener("load",string); string();   /* the prints carry their own sizes, so the pins never move once laid out */
 
   /* the notebook */
   var leafs="";
   NB.forEach(function(n){
-    var inner='<div class="ph">'+(n.img?'<img src="'+n.img+'" alt="" loading="lazy">':'soon')+'</div><b>'+n.title+'</b><span>'+n.meta+'</span>';
+    var inner='<div class="ph">'+(n.img?'<img src="'+n.img+'" width="'+n.w+'" height="'+n.h+'" alt="" loading="lazy">':'soon')+'</div><b>'+n.title+'</b><span>'+n.meta+'</span>';
     leafs+= n.href ? '<a class="leaf" href="'+n.href+'" target="_blank" rel="noopener">'+inner+'</a>' : '<div class="leaf soon">'+inner+'</div>';
   });
   $("leafs").innerHTML=leafs;
